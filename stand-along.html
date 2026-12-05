@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0c1a" />
+  <title>单机画风测试</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    // record early module errors (used by automated checks)
+    window.__errs = [];
+    addEventListener('error', (e) => window.__errs.push((e.message || 'error') + ' @ ' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || '?')));
+    addEventListener('unhandledrejection', (e) => window.__errs.push('rejection: ' + ((e.reason && e.reason.message) || e.reason)));
+  </script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <!-- 大厅 HUD -->
+  <div id="hud" class="layer">
+    <div class="hud-tl">
+      <div class="chip"><span class="dot" id="hudDot"></span><span id="hudSkin">RP狂魔</span></div>
+    </div>
+    <div class="hud-tr">
+      <button id="btnSkins" class="btn-hud" type="button">皮肤<kbd>K</kbd></button>
+    </div>
+    <div class="hud-bl" id="hudHints">
+      <span><b>W A S D</b> / 方向键 移动</span>
+      <span><b>空格</b> 跳跃</span>
+      <span><b>鼠标</b> 视角</span>
+      <span><b>Shift</b> 奔跑</span>
+    </div>
+  </div>
+
+  <!-- 进入 / 暂停 -->
+  <div id="startOverlay" class="layer">
+    <div class="start-card">
+      <div class="start-kicker">STICKMAN · LOBBY</div>
+      <h1>简约步行街</h1>
+      <p id="startTips">鼠标移动视角 · WASD / 方向键 移动 · 空格 跳跃</p>
+      <div class="start-row">
+        <button id="btnStart" class="btn-gold" type="button">点击进入</button>
+        <button id="btnStartSkins" class="btn-ghost" type="button">选择皮肤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 手机端：虚拟摇杆 + 跳跃 -->
+  <div id="mobile" class="layer hidden">
+    <div id="joyBase"><div id="joyKnob"></div></div>
+    <button id="btnJump" type="button">跳</button>
+  </div>
+
+  <!-- 皮肤界面（3D 展示台在 canvas 里，这里只叠文字和按钮） -->
+  <div id="skinScreen" class="layer hidden">
+    <div class="skin-vignette"></div>
+    <header class="skin-top">
+      <button id="btnBack" class="btn-back" type="button"><span class="arr">‹</span>返回大厅</button>
+      <div class="skin-title"><i></i><span>皮 肤</span><i></i></div>
+      <div class="skin-count">已解锁 <b id="unlockedCount">4</b> / <span id="totalCount">9</span></div>
+    </header>
+    <aside class="skin-list" id="skinList"></aside>
+    <section class="skin-info" id="skinInfo">
+      <div class="skin-code" id="skinCode">QZL</div>
+      <h1 class="skin-name" id="skinName">RP狂魔</h1>
+      <div class="skin-sub"><span id="skinEn">RP MANIAC</span><span class="sep"></span><span id="skinType">普通皮肤</span></div>
+      <p class="skin-tagline" id="skinTagline"></p>
+    </section>
+    <button id="btnEquip" class="btn-equip" type="button"><span id="equipLabel">穿戴</span></button>
+    <div class="skin-hint">拖动旋转角色 · 滚轮缩放 · Esc 返回</div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <div id="loading" class="layer"><div class="spinner"></div><div class="load-text">加载中…</div></div>
+  <div id="fade"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
